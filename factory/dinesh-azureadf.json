@@ -1,0 +1,9 @@
+{
+	"name": "dinesh-azureadf",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "f4dea893-bcb8-4ba1-b123-3319d7903d94",
+		"tenantId": "f5a47f50-1d4c-4fe4-8244-f26f164c04e3"
+	}
+}
