@@ -107,7 +107,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "copyError",
-					"value": ""
+					"value": {
+						"value": "@activity('copy customer to azure sql').output.Message",
+						"type": "Expression"
+					}
 				}
 			},
 			{
