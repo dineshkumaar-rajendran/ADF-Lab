@@ -20,8 +20,8 @@
 						"storeSettings": {
 							"type": "AzureBlobStorageReadSettings",
 							"recursive": true,
-							"modifiedDatetimeStart": "2026-01-02T00:00:00.000Z",
-							"modifiedDatetimeEnd": "2026-02-28T00:00:00.000Z",
+							"modifiedDatetimeStart": null,
+							"modifiedDatetimeEnd": null,
 							"enablePartitionDiscovery": false
 						},
 						"formatSettings": {
@@ -49,7 +49,7 @@
 						"referenceName": "DelimitedText",
 						"type": "DatasetReference",
 						"parameters": {
-							"fileName": "dk"
+							"fileName": "orders.csv"
 						}
 					}
 				],
