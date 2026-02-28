@@ -82,8 +82,34 @@
 						"type": "Expression"
 					}
 				}
+			},
+			{
+				"name": "Set variable",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "act_copy_orders",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "errorMessage",
+					"value": "@activity('act_copy_orders').output.errors[0].Message"
+				}
 			}
 		],
+		"variables": {
+			"errorMessage": {
+				"type": "String"
+			}
+		},
 		"annotations": []
 	}
 }
