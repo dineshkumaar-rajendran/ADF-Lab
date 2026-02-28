@@ -62,7 +62,7 @@
 				]
 			},
 			{
-				"name": "rowsCopied",
+				"name": "act_web_success",
 				"type": "WebActivity",
 				"dependsOn": [
 					{
@@ -84,7 +84,7 @@
 					"method": "POST",
 					"url": "https://httpbin.org/post",
 					"body": {
-						"value": "@activity('copy customer to azure sql').output",
+						"value": "{\n  \"status\": \"success\",\n  \"rowsCopied\": \"@{activity('copy customer to azure sql').output.rowsCopied}\"\n}",
 						"type": "Expression"
 					}
 				}
@@ -118,7 +118,7 @@
 				"type": "SetVariable",
 				"dependsOn": [
 					{
-						"activity": "rowsCopied",
+						"activity": "act_web_success",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -131,7 +131,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "successMessage",
-					"value": "Copied 100 rows successfully"
+					"value": {
+						"value": "@concat('Copied ',string(activity('copy customer to azure sql').output.rowCopied),' Copied Successfully')",
+						"type": "Expression"
+					}
 				}
 			}
 		],
