@@ -132,7 +132,7 @@
 				"typeProperties": {
 					"variableName": "successMessage",
 					"value": {
-						"value": "@concat('Copied ',string(activity('copy customer to azure sql').output.rowCopied),' Copied Successfully')",
+						"value": "@concat('Copied ',string(activity('copy customer to azure sql').output.rowsCopied),' Copied Successfully')",
 						"type": "Expression"
 					}
 				}
