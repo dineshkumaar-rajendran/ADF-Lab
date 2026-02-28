@@ -54,6 +54,34 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "act_web_success",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "act_copy_orders",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://httpbin.org/post",
+					"body": {
+						"value": "{\n  \"status\": \"success\",\n  \"rowsCopied\": \"@{activity('act_copy_orders').output.rowsCopied}\"\n}",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"annotations": []
