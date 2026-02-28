@@ -1,0 +1,145 @@
+{
+	"name": "pl_copy_customers",
+	"properties": {
+		"activities": [
+			{
+				"name": "copy customer to azure sql",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "AzureSqlSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "DelimitedText",
+						"type": "DatasetReference",
+						"parameters": {
+							"fileName": "customers.csv"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "AzureSqlTable",
+						"type": "DatasetReference",
+						"parameters": {
+							"tableName": "Customer",
+							"schemeName": "SalesLT"
+						}
+					}
+				]
+			},
+			{
+				"name": "rowsCopied",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "copy customer to azure sql",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://httpbin.org/post",
+					"body": {
+						"value": "@activity('copy customer to azure sql').output",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "copyError",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "copy customer to azure sql",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "copyError",
+					"value": ""
+				}
+			},
+			{
+				"name": "successMessage",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "rowsCopied",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "successMessage",
+					"value": "Copied 100 rows successfully"
+				}
+			}
+		],
+		"variables": {
+			"copyError": {
+				"type": "String"
+			},
+			"successMessage": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}
