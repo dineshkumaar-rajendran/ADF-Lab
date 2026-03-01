@@ -57,8 +57,14 @@
 						"referenceName": "AzureSqlTable",
 						"type": "DatasetReference",
 						"parameters": {
-							"schemeName": "saleslt",
-							"tableName": "customer"
+							"schemeName": {
+								"value": "@pipeline().parameters.schemaName",
+								"type": "Expression"
+							},
+							"tableName": {
+								"value": "@pipeline().parameters.tableName",
+								"type": "Expression"
+							}
 						}
 					}
 				]
@@ -146,6 +152,14 @@
 				}
 			}
 		],
+		"parameters": {
+			"schemaName": {
+				"type": "string"
+			},
+			"tableName": {
+				"type": "string"
+			}
+		},
 		"variables": {
 			"runStatus": {
 				"type": "String"
