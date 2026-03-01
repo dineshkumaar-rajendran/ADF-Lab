@@ -82,7 +82,7 @@
 				"typeProperties": {
 					"variableName": "runStatus",
 					"value": {
-						"value": "@concat('Success - ',string(activity('Copy customers').output.rowsCopied),'rows copied')",
+						"value": "@concat('Success - ',string(activity('Copy customers').output.rowsCopied),' rows copied')",
 						"type": "Expression"
 					}
 				}
