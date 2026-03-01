@@ -58,7 +58,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"schemeName": "saleslt",
-							"tableName": "customersss"
+							"tableName": "customer"
 						}
 					}
 				]
@@ -106,7 +106,7 @@
 				"typeProperties": {
 					"variableName": "runStatus",
 					"value": {
-						"value": "@string(activity('Copy customers').output.errors[0].Message)",
+						"value": "@concat('Error Message ',string(activity('Copy customers').output.errors[0].Message))",
 						"type": "Expression"
 					}
 				}
