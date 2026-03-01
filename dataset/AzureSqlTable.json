@@ -6,10 +6,10 @@
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"tableName": {
+			"schemeName": {
 				"type": "string"
 			},
-			"schemeName": {
+			"tableName": {
 				"type": "string"
 			}
 		},
