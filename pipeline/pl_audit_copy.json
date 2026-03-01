@@ -1,6 +1,159 @@
 {
 	"name": "pl_audit_copy",
 	"properties": {
+		"activities": [
+			{
+				"name": "Copy customers",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "AzureSqlSink",
+						"preCopyScript": "DELETE FROM saleslt.customer WHERE CustomerID BETWEEN 848 AND 857",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "DelimitedText",
+						"type": "DatasetReference",
+						"parameters": {
+							"fileName": "customers.csv"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "AzureSqlTable",
+						"type": "DatasetReference",
+						"parameters": {
+							"schemeName": "saleslt",
+							"tableName": "customersss"
+						}
+					}
+				]
+			},
+			{
+				"name": "runStatusPass",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Copy customers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "runStatus",
+					"value": {
+						"value": "@concat('Success - ',string(activity('Copy customers').output.rowsCopied),'rows copied')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "runStatusFail",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Copy customers",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "runStatus",
+					"value": {
+						"value": "@string(activity('Copy customers').output.errors[0].Message)",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Web1",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "runStatusPass",
+						"dependencyConditions": [
+							"Completed"
+						]
+					},
+					{
+						"activity": "runStatusFail",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://httpbin.org/post",
+					"body": {
+						"value": "{\n    \"runStatus\": \n}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"variables": {
+			"runStatus": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Basics"
+		},
 		"annotations": []
 	}
 }
