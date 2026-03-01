@@ -86,9 +86,9 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "runStatus",
+					"variableName": "rowCount",
 					"value": {
-						"value": "@concat('Success - ',string(activity('Copy customers').output.rowsCopied),' rows copied')",
+						"value": "@concat(string(activity('Copy customers').output.rowsCopied))",
 						"type": "Expression"
 					}
 				}
@@ -162,6 +162,9 @@
 		},
 		"variables": {
 			"runStatus": {
+				"type": "String"
+			},
+			"rowCount": {
 				"type": "String"
 			}
 		},
