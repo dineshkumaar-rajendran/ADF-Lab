@@ -146,7 +146,7 @@
 					"method": "POST",
 					"url": "https://httpbin.org/post",
 					"body": {
-						"value": "{\n    \"runStatus\": \n}",
+						"value": "@concat(variables('runStatus'),' ',variables('rowCount'))",
 						"type": "Expression"
 					}
 				}
