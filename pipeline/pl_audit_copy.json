@@ -116,7 +116,7 @@
 					"method": "POST",
 					"url": "https://httpbin.org/post",
 					"body": {
-						"value": "{\n  \"status\": \"success\",\n  \"rowsCopied\": \"@{variables('rowCount')}\",\n  \"runStatus\" : \"@{variables('runStatus')}\"\n}",
+						"value": "{\n  \"status\": \"success\",\n  \"rowsCopied\": \"@{variables('rowCount')}\"\n}",
 						"type": "Expression"
 					}
 				}
@@ -168,7 +168,7 @@
 					"method": "POST",
 					"url": "https://httpbin.org/post",
 					"body": {
-						"value": "{\n  \"status\": \"Failed\",\n  \"rowsCopied\": \"@{variables('rowCount')}\",\n  \"runStatus\" : \"@{variables('runStatus')}\"\n}",
+						"value": "{\n  \"status\": \"Failed\",\n  \"runStatus\" : \"@{variables('runStatus')}\"\n}",
 						"type": "Expression"
 					}
 				}
