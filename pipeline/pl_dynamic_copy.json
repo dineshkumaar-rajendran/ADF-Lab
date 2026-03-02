@@ -140,7 +140,7 @@
 			},
 			"tableName": {
 				"type": "string",
-				"defaultValue": "orders"
+				"defaultValue": "pipeline_config"
 			}
 		},
 		"folder": {
