@@ -56,7 +56,17 @@
 				"outputs": [
 					{
 						"referenceName": "AzureSqlTable",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"schemeName": {
+								"value": "@pipeline().parameters.schemaName",
+								"type": "Expression"
+							},
+							"tableName": {
+								"value": "@pipeline().parameters.tableName",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			},
@@ -106,10 +116,21 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "errorMessage",
-					"value": "@activity('act_copy_orders').output.errors[0].Message"
+					"value": {
+						"value": "@activity('act_copy_orders').output.errors[0].Message",
+						"type": "Expression"
+					}
 				}
 			}
 		],
+		"parameters": {
+			"schemaName": {
+				"type": "string"
+			},
+			"tableName": {
+				"type": "string"
+			}
+		},
 		"variables": {
 			"errorMessage": {
 				"type": "String"
