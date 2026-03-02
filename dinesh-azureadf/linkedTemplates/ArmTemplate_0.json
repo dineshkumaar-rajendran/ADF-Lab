@@ -805,7 +805,7 @@
 			"properties": {
 				"activities": [
 					{
-						"name": "act_lookup_config",
+						"name": "act_lookup_configs",
 						"type": "Lookup",
 						"dependsOn": [],
 						"policy": {
@@ -835,7 +835,7 @@
 						"type": "ForEach",
 						"dependsOn": [
 							{
-								"activity": "act_lookup_config",
+								"activity": "act_lookup_configs",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -844,7 +844,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"items": {
-								"value": "@activity('act_lookup_config').output.value",
+								"value": "@activity('act_lookup_configs').output.value",
 								"type": "Expression"
 							},
 							"isSequential": true,
@@ -991,7 +991,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Stopped",
+				"runtimeState": "Started",
 				"pipelines": [
 					{
 						"pipelineReference": {
