@@ -88,31 +88,7 @@
 				"typeProperties": {
 					"variableName": "rowCount",
 					"value": {
-						"value": "@concat(string(activity('Copy customers').output.rowsCopied))",
-						"type": "Expression"
-					}
-				}
-			},
-			{
-				"name": "runStatusFail",
-				"type": "SetVariable",
-				"dependsOn": [
-					{
-						"activity": "Copy customers",
-						"dependencyConditions": [
-							"Failed"
-						]
-					}
-				],
-				"policy": {
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"variableName": "runStatus",
-					"value": {
-						"value": "@concat('Error Message ',string(activity('Copy customers').output.errors[0].Message))",
+						"value": "@concat('Error Message ',string(activity('Copy customers').output.rowCopied))",
 						"type": "Expression"
 					}
 				}
@@ -124,13 +100,13 @@
 					{
 						"activity": "runStatusPass",
 						"dependencyConditions": [
-							"Succeeded"
+							"Completed"
 						]
 					},
 					{
 						"activity": "runStatusFail",
 						"dependencyConditions": [
-							"Succeeded"
+							"Completed"
 						]
 					}
 				],
@@ -147,6 +123,30 @@
 					"url": "https://httpbin.org/post",
 					"body": {
 						"value": "{\n  \"status\": \"success\",\n  \"rowsCopied\": \"@{variables('rowCount')}\",\n  \"runStatus\" : \"@{variables('runStatus')}\"\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "runStatusFail",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Copy customers",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "runStatus",
+					"value": {
+						"value": "@concat('Error Message ',string(activity('Copy customers').output.errors[0].Message))",
 						"type": "Expression"
 					}
 				}
