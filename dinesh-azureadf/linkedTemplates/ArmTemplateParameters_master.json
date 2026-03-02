@@ -20,6 +20,9 @@
 		"AzureSqlDatabase_properties_typeProperties_userName": {
 			"value": "dinesh-db"
 		},
+		"event trigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
+		},
 		"containerUri": {
 			"value": ""
 		},
