@@ -20,9 +20,6 @@
 		"AzureSqlDatabase_properties_typeProperties_userName": {
 			"value": "dinesh-db"
 		},
-		"tr_event trigger_properties_typeProperties_scope": {
-			"value": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
-		},
 		"AzureSqlDatabases_properties_typeProperties_server": {
 			"value": "dinesh-dbs.database.windows.net"
 		},
@@ -31,6 +28,15 @@
 		},
 		"AzureSqlDatabases_properties_typeProperties_userName": {
 			"value": "dinesh-db"
+		},
+		"tr_event trigger_properties_pl_dynamic_copy_parameters_schemeName": {
+			"value": "dbo"
+		},
+		"tr_event trigger_properties_pl_dynamic_copy_parameters_tableName": {
+			"value": "pipeline_config "
+		},
+		"tr_event trigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
 		},
 		"containerUri": {
 			"value": ""
