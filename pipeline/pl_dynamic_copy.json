@@ -41,7 +41,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('act_lookup_config').output.value",
+						"value": "@activity('act_lookup_configs').output.value",
 						"type": "Expression"
 					},
 					"isSequential": true,
