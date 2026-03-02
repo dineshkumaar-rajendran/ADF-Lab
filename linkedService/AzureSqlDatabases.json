@@ -9,7 +9,7 @@
 			"encrypt": "mandatory",
 			"trustServerCertificate": false,
 			"authenticationType": "SQL",
-			"userName": "dinesh-dbo",
+			"userName": "dinesh-db",
 			"password": {
 				"type": "AzureKeyVaultSecret",
 				"store": {
