@@ -1,0 +1,33 @@
+{
+	"name": "ds_pipeline_config",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabases",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "schemaName",
+				"type": "varchar"
+			},
+			{
+				"name": "tableName",
+				"type": "varchar"
+			},
+			{
+				"name": "fileName",
+				"type": "varchar"
+			},
+			{
+				"name": "deleteScript",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "pipeline_config"
+		}
+	}
+}
