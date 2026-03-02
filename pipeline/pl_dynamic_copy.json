@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "act_lookup_config",
+				"name": "act_lookup_configs",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
@@ -32,7 +32,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "act_lookup_config",
+						"activity": "act_lookup_configs",
 						"dependencyConditions": [
 							"Succeeded"
 						]
