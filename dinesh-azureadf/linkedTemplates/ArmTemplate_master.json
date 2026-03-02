@@ -31,6 +31,18 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
 		},
+		"AzureSqlDatabases_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "dinesh-dbs.database.windows.net"
+		},
+		"AzureSqlDatabases_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "dinesh-db"
+		},
+		"AzureSqlDatabases_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "dinesh-db"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -72,6 +84,15 @@
 					},
 					"AzureSqlDatabase_properties_typeProperties_userName": {
 						"value": "[parameters('AzureSqlDatabase_properties_typeProperties_userName')]"
+					},
+					"AzureSqlDatabases_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabases_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabases_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabases_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabases_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabases_properties_typeProperties_userName')]"
 					},
 					"tr_event trigger_properties_typeProperties_scope": {
 						"value": "[parameters('tr_event trigger_properties_typeProperties_scope')]"
