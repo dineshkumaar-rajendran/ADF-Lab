@@ -1,0 +1,29 @@
+{
+	"name": "pl_dynamic_copy",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_dynamic_copy",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Month",
+				"interval": 1,
+				"startTime": "2026-03-01T08:08:00",
+				"timeZone": "India Standard Time",
+				"schedule": {
+					"monthDays": [
+						2
+					]
+				}
+			}
+		}
+	}
+}
