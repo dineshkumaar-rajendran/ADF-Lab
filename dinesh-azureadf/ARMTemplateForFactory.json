@@ -27,7 +27,7 @@
 			"type": "string",
 			"defaultValue": "dinesh-db"
 		},
-		"event trigger_properties_typeProperties_scope": {
+		"tr_event trigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
 		}
@@ -857,12 +857,12 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/event trigger')]",
+			"name": "[concat(parameters('factoryName'), '/tr_event trigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Started",
+				"runtimeState": "Stopped",
 				"pipelines": [
 					{
 						"pipelineReference": {
@@ -877,7 +877,7 @@
 					"blobPathBeginsWith": "/dineshadls2208/blobs/landing/",
 					"blobPathEndsWith": ".csv",
 					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('event trigger_properties_typeProperties_scope')]",
+					"scope": "[parameters('tr_event trigger_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]

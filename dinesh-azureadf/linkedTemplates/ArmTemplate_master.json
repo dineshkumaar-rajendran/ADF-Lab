@@ -27,7 +27,7 @@
 			"type": "string",
 			"defaultValue": "dinesh-db"
 		},
-		"event trigger_properties_typeProperties_scope": {
+		"tr_event trigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
 		},
@@ -73,8 +73,8 @@
 					"AzureSqlDatabase_properties_typeProperties_userName": {
 						"value": "[parameters('AzureSqlDatabase_properties_typeProperties_userName')]"
 					},
-					"event trigger_properties_typeProperties_scope": {
-						"value": "[parameters('event trigger_properties_typeProperties_scope')]"
+					"tr_event trigger_properties_typeProperties_scope": {
+						"value": "[parameters('tr_event trigger_properties_typeProperties_scope')]"
 					}
 				}
 			},
