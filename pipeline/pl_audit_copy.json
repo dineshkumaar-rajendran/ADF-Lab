@@ -88,7 +88,7 @@
 				"typeProperties": {
 					"variableName": "rowCount",
 					"value": {
-						"value": "@concat('Error Message ',string(activity('Copy customers').output.rowCopied))",
+						"value": "@concat(string(activity('Copy customers').output.rowsCopied))",
 						"type": "Expression"
 					}
 				}
@@ -134,7 +134,7 @@
 					{
 						"activity": "Copy customers",
 						"dependencyConditions": [
-							"Completed"
+							"Failed"
 						]
 					}
 				],
