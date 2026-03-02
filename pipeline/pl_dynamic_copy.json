@@ -24,8 +24,14 @@
 						"referenceName": "AzureSqlTable",
 						"type": "DatasetReference",
 						"parameters": {
-							"schemeName": "dbo",
-							"tableName": "pipeline_config"
+							"schemeName": {
+								"value": "@pipeline().parameters.schemeName",
+								"type": "Expression"
+							},
+							"tableName": {
+								"value": "@pipeline().parameters.tableName",
+								"type": "Expression"
+							}
 						}
 					},
 					"firstRowOnly": false
@@ -127,6 +133,16 @@
 				}
 			}
 		],
+		"parameters": {
+			"schemeName": {
+				"type": "string",
+				"defaultValue": "dbo"
+			},
+			"tableName": {
+				"type": "string",
+				"defaultValue": "orders"
+			}
+		},
 		"folder": {
 			"name": "Basics"
 		},
