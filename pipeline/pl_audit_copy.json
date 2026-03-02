@@ -88,7 +88,7 @@
 				"typeProperties": {
 					"variableName": "rowCount",
 					"value": {
-						"value": "@concat('Error Message ',string(activity('Copy customers').output.rowsCopied))",
+						"value": "@concat('Number of Copied ',string(activity('Copy customers').output.rowsCopied),' Sucessfully')",
 						"type": "Expression"
 					}
 				}
@@ -116,7 +116,7 @@
 					"method": "POST",
 					"url": "https://httpbin.org/post",
 					"body": {
-						"value": "{\n  \"status\": \"success\",\n  \"rowsCopied\": \"@{variables('rowCount')}\"\n}",
+						"value": "{\n  \"status\": \"success\",\n  \"Message\": \"@{variables('rowCount')}\"\n}",
 						"type": "Expression"
 					}
 				}
@@ -168,7 +168,7 @@
 					"method": "POST",
 					"url": "https://httpbin.org/post",
 					"body": {
-						"value": "{\n  \"status\": \"Failed\",\n  \"runStatus\" : \"@{variables('runStatus')}\"\n}",
+						"value": "{\n  \"status\": \"Failed\",\n  \"Message\" : \"@{variables('runStatus')}\"\n}",
 						"type": "Expression"
 					}
 				}
