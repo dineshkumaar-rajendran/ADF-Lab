@@ -50,14 +50,6 @@
 		"tr_event trigger_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
-		},
-		"tr_tumbling window_properties_pipeline_parameters_schemeName": {
-			"type": "string",
-			"defaultValue": "dbo"
-		},
-		"tr_tumbling window_properties_pipeline_parameters_tableName": {
-			"type": "string",
-			"defaultValue": "pipeline_config"
 		}
 	},
 	"variables": {
@@ -1218,17 +1210,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Started",
-				"pipeline": {
-					"pipelineReference": {
-						"referenceName": "pl_dynamic_copy",
-						"type": "PipelineReference"
-					},
-					"parameters": {
-						"schemeName": "[parameters('tr_tumbling window_properties_pipeline_parameters_schemeName')]",
-						"tableName": "[parameters('tr_tumbling window_properties_pipeline_parameters_tableName')]"
-					}
-				},
+				"runtimeState": "Stopped",
 				"type": "TumblingWindowTrigger",
 				"typeProperties": {
 					"frequency": "Hour",
@@ -1243,9 +1225,7 @@
 					"dependsOn": []
 				}
 			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/pl_dynamic_copy')]"
-			]
+			"dependsOn": []
 		}
 	]
 }
