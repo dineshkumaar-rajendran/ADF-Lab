@@ -3,16 +3,6 @@
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",
-		"pipeline": {
-			"pipelineReference": {
-				"referenceName": "pl_dynamic_copy",
-				"type": "PipelineReference"
-			},
-			"parameters": {
-				"schemeName": "saleslt",
-				"tableName": "customer"
-			}
-		},
 		"type": "TumblingWindowTrigger",
 		"typeProperties": {
 			"frequency": "Hour",
