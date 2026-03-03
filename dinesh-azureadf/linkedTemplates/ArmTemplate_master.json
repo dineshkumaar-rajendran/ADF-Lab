@@ -51,6 +51,14 @@
 			"type": "string",
 			"defaultValue": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
 		},
+		"tr_tumbling window_properties_pipeline_parameters_schemeName": {
+			"type": "string",
+			"defaultValue": "dbo"
+		},
+		"tr_tumbling window_properties_pipeline_parameters_tableName": {
+			"type": "string",
+			"defaultValue": "pipeline_config"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -110,6 +118,12 @@
 					},
 					"tr_event trigger_properties_typeProperties_scope": {
 						"value": "[parameters('tr_event trigger_properties_typeProperties_scope')]"
+					},
+					"tr_tumbling window_properties_pipeline_parameters_schemeName": {
+						"value": "[parameters('tr_tumbling window_properties_pipeline_parameters_schemeName')]"
+					},
+					"tr_tumbling window_properties_pipeline_parameters_tableName": {
+						"value": "[parameters('tr_tumbling window_properties_pipeline_parameters_tableName')]"
 					}
 				}
 			},
