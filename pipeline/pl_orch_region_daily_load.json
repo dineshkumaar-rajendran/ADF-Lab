@@ -28,7 +28,7 @@
 				}
 			},
 			{
-				"name": "If Condition1",
+				"name": "act_if_job_enabled_true",
 				"type": "IfCondition",
 				"dependsOn": [
 					{
