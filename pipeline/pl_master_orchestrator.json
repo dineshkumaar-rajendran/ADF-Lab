@@ -37,6 +37,7 @@
 						]
 					}
 				],
+				"userProperties": [],
 				"typeProperties": {
 					"expression": {
 						"value": "@equals(activity('act_lkp_job_control').output.firstRow.IsEnabled,true)",
@@ -58,7 +59,10 @@
 								},
 								"waitOnCompletion": true,
 								"parameters": {
-									"processDate": "@formatDateTime(utcNow(), 'yyyy-MM-dd')"
+									"processDate": {
+										"value": "@formatDateTime(addDays(utcNow(),-10), 'yyyy-MM-dd')",
+										"type": "Expression"
+									}
 								}
 							}
 						}
