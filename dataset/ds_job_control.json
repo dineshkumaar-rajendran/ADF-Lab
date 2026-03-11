@@ -1,0 +1,25 @@
+{
+	"name": "ds_job_control",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabases",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "JobName",
+				"type": "varchar"
+			},
+			{
+				"name": "IsEnabled",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "job_control"
+		}
+	}
+}
