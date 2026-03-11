@@ -1,0 +1,9 @@
+{
+	"name": "pl_get_metadata",
+	"properties": {
+		"folder": {
+			"name": "Production"
+		},
+		"annotations": []
+	}
+}
