@@ -11,6 +11,14 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'AzureBlobStorage'"
 		},
+		"AzureDataLakeStorage_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage'"
+		},
+		"AzureDataLakeStorage_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://dineshadls2208.dfs.core.windows.net/"
+		},
 		"AzureKeyVault1_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://dinesh.vault.azure.net/"
@@ -38,18 +46,6 @@
 		"AzureSqlDatabases_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "dinesh-db"
-		},
-		"tr_event trigger_properties_pl_dynamic_copy_parameters_schemeName": {
-			"type": "string",
-			"defaultValue": "dbo"
-		},
-		"tr_event trigger_properties_pl_dynamic_copy_parameters_tableName": {
-			"type": "string",
-			"defaultValue": "pipeline_config "
-		},
-		"tr_event trigger_properties_typeProperties_scope": {
-			"type": "string",
-			"defaultValue": "/subscriptions/c746be73-af8a-4120-9ef8-abd899758f47/resourceGroups/dinesh-azure/providers/Microsoft.Storage/storageAccounts/dineshadls2208"
 		}
 	},
 	"variables": {
@@ -65,6 +61,23 @@
 				"type": "AzureBlobStorage",
 				"typeProperties": {
 					"connectionString": "[parameters('AzureBlobStorage_connectionString')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureDataLakeStorage')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AzureDataLakeStorage_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AzureDataLakeStorage_accountKey')]"
+					}
 				}
 			},
 			"dependsOn": []
@@ -172,6 +185,80 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/ds_adls_landing_folder')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "AzureDataLakeStorage",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"folderPath": "landing",
+						"fileSystem": "dineshadls2208"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": false,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					},
+					{
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/AzureSqlDatabase')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -228,6 +315,56 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/pl_get_metadata')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "act_gmd_landing_folder",
+						"type": "GetMetadata",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "ds_adls_landing_folder",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"fieldList": [
+								"childItems"
+							],
+							"storeSettings": {
+								"type": "AzureBlobFSReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							},
+							"formatSettings": {
+								"type": "DelimitedTextReadSettings"
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"folder": {
+					"name": "Production"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/ds_adls_landing_folder')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/AzureSqlTable')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -263,7 +400,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ds_pipeline_config')]",
+			"name": "[concat(parameters('factoryName'), '/ds_job_control')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -275,25 +412,17 @@
 				"type": "AzureSqlTable",
 				"schema": [
 					{
-						"name": "schemaName",
+						"name": "JobName",
 						"type": "varchar"
 					},
 					{
-						"name": "tableName",
-						"type": "varchar"
-					},
-					{
-						"name": "fileName",
-						"type": "varchar"
-					},
-					{
-						"name": "deleteScript",
-						"type": "varchar"
+						"name": "IsEnabled",
+						"type": "bit"
 					}
 				],
 				"typeProperties": {
 					"schema": "dbo",
-					"table": "pipeline_config"
+					"table": "job_control"
 				}
 			},
 			"dependsOn": [
@@ -343,7 +472,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/ds_job_control')]",
+			"name": "[concat(parameters('factoryName'), '/ds_pipeline_config')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -355,17 +484,25 @@
 				"type": "AzureSqlTable",
 				"schema": [
 					{
-						"name": "JobName",
+						"name": "schemaName",
 						"type": "varchar"
 					},
 					{
-						"name": "IsEnabled",
-						"type": "bit"
+						"name": "tableName",
+						"type": "varchar"
+					},
+					{
+						"name": "fileName",
+						"type": "varchar"
+					},
+					{
+						"name": "deleteScript",
+						"type": "varchar"
 					}
 				],
 				"typeProperties": {
 					"schema": "dbo",
-					"table": "job_control"
+					"table": "pipeline_config"
 				}
 			},
 			"dependsOn": [
@@ -1251,6 +1388,10 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
+								"sqlReaderQuery": {
+									"value": "SELECT * FROM dbo.master_config\nWHERE IsActive = 1\nAND ProcessDate = '@{pipeline().parameters.processDate}'",
+									"type": "Expression"
+								},
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -1284,11 +1425,18 @@
 								{
 									"name": "act_ifc_is_active",
 									"type": "IfCondition",
-									"dependsOn": [],
+									"dependsOn": [
+										{
+											"activity": "act_gmd_landing_folder",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
 									"userProperties": [],
 									"typeProperties": {
 										"expression": {
-											"value": "@equals(item().IsActive,true)",
+											"value": "@and(\n    equals(item().IsActive, true),\n    equals(activity('act_gmd_landing_folder').output.exists, true)\n)",
 											"type": "Expression"
 										},
 										"ifTrueActivities": [
@@ -1366,6 +1514,39 @@
 											}
 										]
 									}
+								},
+								{
+									"name": "act_gmd_landing_folder",
+									"type": "GetMetadata",
+									"dependsOn": [],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"dataset": {
+											"referenceName": "DelimitedText",
+											"type": "DatasetReference",
+											"parameters": {
+												"fileName": "@item().FileName"
+											}
+										},
+										"fieldList": [
+											"exists"
+										],
+										"storeSettings": {
+											"type": "AzureBlobStorageReadSettings",
+											"recursive": true,
+											"enablePartitionDiscovery": false
+										},
+										"formatSettings": {
+											"type": "DelimitedTextReadSettings"
+										}
+									}
 								}
 							]
 						}
@@ -1373,6 +1554,12 @@
 				],
 				"policy": {
 					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"processDate": {
+						"type": "string",
+						"defaultValue": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}"
+					}
 				},
 				"folder": {
 					"name": "Production"
@@ -1383,75 +1570,6 @@
 				"[concat(variables('factoryId'), '/datasets/ds_master_config')]",
 				"[concat(variables('factoryId'), '/datasets/DelimitedText')]",
 				"[concat(variables('factoryId'), '/datasets/AzureSqlTable')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/tr_daily_copy')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "pl_dynamic_copy",
-							"type": "PipelineReference"
-						},
-						"parameters": {}
-					}
-				],
-				"type": "ScheduleTrigger",
-				"typeProperties": {
-					"recurrence": {
-						"frequency": "Month",
-						"interval": 1,
-						"startTime": "2026-03-01T08:08:00",
-						"timeZone": "India Standard Time",
-						"schedule": {
-							"monthDays": [
-								2
-							]
-						}
-					}
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/pl_dynamic_copy')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/tr_event trigger')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "pl_dynamic_copy",
-							"type": "PipelineReference"
-						},
-						"parameters": {
-							"schemeName": "[parameters('tr_event trigger_properties_pl_dynamic_copy_parameters_schemeName')]",
-							"tableName": "[parameters('tr_event trigger_properties_pl_dynamic_copy_parameters_tableName')]"
-						}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/dineshadls2208/blobs/landing/",
-					"blobPathEndsWith": ".csv",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('tr_event trigger_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/pl_dynamic_copy')]"
 			]
 		},
 		{
@@ -1504,7 +1622,7 @@
 							},
 							"ifTrueActivities": [
 								{
-									"name": "Execute Pipeline",
+									"name": "act_ep_master_load",
 									"type": "ExecutePipeline",
 									"dependsOn": [],
 									"policy": {
@@ -1517,7 +1635,12 @@
 											"type": "PipelineReference"
 										},
 										"waitOnCompletion": true,
-										"parameters": {}
+										"parameters": {
+											"processDate": {
+												"value": "@formatDateTime(addDays(utcNow(),-10), 'yyyy-MM-dd')",
+												"type": "Expression"
+											}
+										}
 									}
 								}
 							]
