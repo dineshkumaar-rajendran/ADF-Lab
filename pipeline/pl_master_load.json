@@ -49,25 +49,25 @@
 						{
 							"name": "act_ifc_is_active",
 							"type": "IfCondition",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "act_gmd_landing_folder",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"userProperties": [],
 							"typeProperties": {
 								"expression": {
-									"value": "@equals(item().IsActive,true)",
+									"value": "@and(\n    equals(item().IsActive, true),\n    equals(activity('act_gmd_landing_folder').output.exists, true)\n)",
 									"type": "Expression"
 								},
 								"ifTrueActivities": [
 									{
 										"name": "act_copy_master_load",
 										"type": "Copy",
-										"dependsOn": [
-											{
-												"activity": "act_gmd_landing_folder",
-												"dependencyConditions": [
-													"Succeeded"
-												]
-											}
-										],
+										"dependsOn": [],
 										"policy": {
 											"timeout": "0.12:00:00",
 											"retry": 0,
@@ -135,40 +135,40 @@
 												}
 											}
 										]
-									},
-									{
-										"name": "act_gmd_landing_folder",
-										"type": "GetMetadata",
-										"dependsOn": [],
-										"policy": {
-											"timeout": "0.12:00:00",
-											"retry": 0,
-											"retryIntervalInSeconds": 30,
-											"secureOutput": false,
-											"secureInput": false
-										},
-										"userProperties": [],
-										"typeProperties": {
-											"dataset": {
-												"referenceName": "DelimitedText",
-												"type": "DatasetReference",
-												"parameters": {
-													"fileName": "@item().FileName"
-												}
-											},
-											"fieldList": [
-												"exists"
-											],
-											"storeSettings": {
-												"type": "AzureBlobStorageReadSettings",
-												"enablePartitionDiscovery": false
-											},
-											"formatSettings": {
-												"type": "DelimitedTextReadSettings"
-											}
-										}
 									}
 								]
+							}
+						},
+						{
+							"name": "act_gmd_landing_folder",
+							"type": "GetMetadata",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "DelimitedText",
+									"type": "DatasetReference",
+									"parameters": {
+										"fileName": "@item().FileName"
+									}
+								},
+								"fieldList": [
+									"exists"
+								],
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
 							}
 						}
 					]
