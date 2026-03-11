@@ -175,6 +175,12 @@
 				}
 			}
 		],
+		"parameters": {
+			"processDate": {
+				"type": "string",
+				"defaultValue": "@utcNow()"
+			}
+		},
 		"folder": {
 			"name": "Production"
 		},
