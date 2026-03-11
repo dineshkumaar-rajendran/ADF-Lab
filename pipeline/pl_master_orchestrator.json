@@ -37,7 +37,6 @@
 						]
 					}
 				],
-				"userProperties": [],
 				"typeProperties": {
 					"expression": {
 						"value": "@equals(activity('act_lkp_job_control').output.firstRow.IsEnabled,true)",
@@ -45,7 +44,7 @@
 					},
 					"ifTrueActivities": [
 						{
-							"name": "Execute Pipeline",
+							"name": "act_ep_master_load",
 							"type": "ExecutePipeline",
 							"dependsOn": [],
 							"policy": {
@@ -57,7 +56,10 @@
 									"referenceName": "pl_master_load",
 									"type": "PipelineReference"
 								},
-								"waitOnCompletion": true
+								"waitOnCompletion": true,
+								"parameters": {
+									"processDate": "@formatDateTime(utcNow(), 'yyyy-MM-dd')"
+								}
 							}
 						}
 					]

@@ -17,6 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT * FROM dbo.master_config\nWHERE IsActive = 1\nAND ProcessDate = '@{pipeline().parameters.processDate}'",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -178,7 +179,7 @@
 		"parameters": {
 			"processDate": {
 				"type": "string",
-				"defaultValue": "@utcNow()"
+				"defaultValue": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}"
 			}
 		},
 		"folder": {
