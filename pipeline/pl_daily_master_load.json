@@ -131,7 +131,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"expression": {
-									"value": "@and(\n    equals(activity('act_get_meta_date').output.exist,true),\n    equals(activity('act_lk_check_file_active').output.value.IsActive,true)\n)",
+									"value": "@and(\n    equals(activity('act_get_meta_date').output.exists,true),\n    equals(activity('act_lk_check_file_active').output.value.IsActive,true)\n)",
 									"type": "Expression"
 								},
 								"ifTrueActivities": [
