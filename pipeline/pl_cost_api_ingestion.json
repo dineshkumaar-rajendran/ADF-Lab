@@ -80,6 +80,9 @@
 						"requestInterval": "00.00:00:00.010",
 						"requestMethod": "POST",
 						"requestBody": "{\n  \"type\": \"Usage\",\n  \"timeframe\": \"WeekToDate\",\n  \"dataset\": {\n    \"granularity\": \"Daily\",\n    \"aggregation\": {\n      \"totalCost\": {\n        \"name\": \"Cost\",\n        \"function\": \"Sum\"\n      }\n    },\n    \"grouping\": [\n      {\n        \"type\": \"Dimension\",\n        \"name\": \"ServiceName\"\n      },\n      {\n        \"type\": \"Dimension\",\n        \"name\": \"SubscriptionId\"\n      }\n    ]\n  }\n}",
+						"additionalHeaders": {
+							"content-type": "application/json"
+						},
 						"paginationRules": {
 							"supportRFC5988": "true"
 						}
