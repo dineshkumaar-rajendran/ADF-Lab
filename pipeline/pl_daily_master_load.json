@@ -217,7 +217,8 @@
 		],
 		"parameters": {
 			"processDate": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "@formatDateTime(addDays(utcNow(), -7), 'yyyy-MM-dd')"
 			}
 		},
 		"folder": {
