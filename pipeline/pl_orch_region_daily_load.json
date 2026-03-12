@@ -58,7 +58,13 @@
 									"referenceName": "pl_daily_master_load",
 									"type": "PipelineReference"
 								},
-								"waitOnCompletion": true
+								"waitOnCompletion": true,
+								"parameters": {
+									"processDate": {
+										"value": "@formatDateTime(addDays(utcNow(), -8), 'yyyy-MM-dd')",
+										"type": "Expression"
+									}
+								}
 							}
 						}
 					]
