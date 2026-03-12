@@ -217,8 +217,7 @@
 		],
 		"parameters": {
 			"processDate": {
-				"type": "string",
-				"defaultValue": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}"
+				"type": "string"
 			}
 		},
 		"folder": {
