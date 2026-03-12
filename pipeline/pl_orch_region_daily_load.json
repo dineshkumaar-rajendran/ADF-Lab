@@ -30,6 +30,8 @@
 			{
 				"name": "act_if_job_enabled_true",
 				"type": "IfCondition",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "act_lkp_job_control",
