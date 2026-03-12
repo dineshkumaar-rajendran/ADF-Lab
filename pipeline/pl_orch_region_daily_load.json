@@ -54,6 +54,10 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
+								"pipeline": {
+									"referenceName": "pl_daily_master_load",
+									"type": "PipelineReference"
+								},
 								"waitOnCompletion": true
 							}
 						}
