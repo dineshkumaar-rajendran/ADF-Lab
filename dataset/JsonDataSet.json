@@ -10,7 +10,10 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "cost_data.json",
+				"fileName": {
+					"value": "@concat('cost_data',formatDateTime(utcNow(),'yyyy_MM_dd_HH_mm'),'.json')",
+					"type": "Expression"
+				},
 				"folderPath": {
 					"value": "cost_api/year=@{formatDateTime(utcNow(),'yyyy')}/month=@{formatDateTime(utcNow(),'MM')}/day=@{formatDateTime(utcNow(),'dd')}",
 					"type": "Expression"
