@@ -18,7 +18,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from dbo.master_config\nwhere region = 'South' \nand ProcessDate = '@{pipeline().parameters.processDate}'\n",
+							"value": "select * from dbo.master_config\nwhere region = 'South' \nand ProcessDate = '@{pipeline().parameters.processDate}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
