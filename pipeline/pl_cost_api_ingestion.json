@@ -3,8 +3,10 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "call_cost_api",
+				"name": "act_web_call_cost_api",
 				"type": "WebActivity",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -20,7 +22,7 @@
 						"Content-Type": "application/json"
 					},
 					"url": {
-						"value": "@https://management.azure.com/subscriptions/pipeline().parameters.subscription/providers/Microsoft.CostManagement/query?api-version=2023-03-01",
+						"value": "https://management.azure.com/subscriptions/@{pipeline().parameters.subscription}/providers/Microsoft.CostManagement/query?api-version=2023-03-01",
 						"type": "Expression"
 					},
 					"body": {
@@ -51,6 +53,66 @@
 						"resource": "https://management.azure.com/"
 					}
 				}
+			},
+			{
+				"name": "act_cpy_json_to_adls",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "act_web_call_cost_api",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "RestSource",
+						"httpRequestTimeout": "00:01:40",
+						"requestInterval": "00.00:00:00.010",
+						"requestMethod": "POST",
+						"requestBody": "{\n  \"type\": \"Usage\",\n  \"timeframe\": \"WeekToDate\",\n  \"dataset\": {\n    \"granularity\": \"Daily\",\n    \"aggregation\": {\n      \"totalCost\": {\n        \"name\": \"Cost\",\n        \"function\": \"Sum\"\n      }\n    },\n    \"grouping\": [\n      {\n        \"type\": \"Dimension\",\n        \"name\": \"ServiceName\"\n      },\n      {\n        \"type\": \"Dimension\",\n        \"name\": \"SubscriptionId\"\n      }\n    ]\n  }\n}",
+						"paginationRules": {
+							"supportRFC5988": "true"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "RestResource",
+						"type": "DatasetReference",
+						"parameters": {
+							"subId": {
+								"value": "@pipeline().parameters.subscription",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "JsonDataSet",
+						"type": "DatasetReference"
+					}
+				]
 			}
 		],
 		"parameters": {
