@@ -6,7 +6,8 @@
 		"typeProperties": {
 			"url": "https://management.azure.com",
 			"enableServerCertificateValidation": true,
-			"authenticationType": "Anonymous"
+			"authenticationType": "ManagedServiceIdentity",
+			"aadResourceId": "https://management.azure.com"
 		}
 	}
 }
