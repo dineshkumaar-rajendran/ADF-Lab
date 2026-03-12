@@ -14,7 +14,7 @@
 		"type": "RestResource",
 		"typeProperties": {
 			"relativeUrl": {
-				"value": "/subscriptions/dataset().subId/providers/Microsoft.CostManagement/query?api-version=2023-03-01",
+				"value": "/subscriptions/@{dataset().subId}/providers/Microsoft.CostManagement/query?api-version=2023-03-01",
 				"type": "Expression"
 			}
 		},
