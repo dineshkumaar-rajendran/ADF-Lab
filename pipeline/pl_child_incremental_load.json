@@ -87,7 +87,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "SELECT * FROM '@{concat(pipeline().parameters.SchemaName,'.',pipeline().parameters.TableName)}'\nWHERE ModifiedDate > '@{activity('lkp_get_old_watermark').output.firstRow.OldWatermark}'\nand ModifiedDate <= '@{activity('lkp_get_new_watermark').output.firstRow.NewWatermark}'",
+							"value": "SELECT * FROM @{concat(pipeline().parameters.SchemaName,'.',pipeline().parameters.TableName)}\nWHERE ModifiedDate > '@{activity('lkp_get_old_watermark').output.firstRow.OldWatermark}'\nand ModifiedDate <= '@{activity('lkp_get_new_watermark').output.firstRow.NewWatermark}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
