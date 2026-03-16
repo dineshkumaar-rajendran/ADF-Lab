@@ -35,6 +35,12 @@
 		"AzureSqlDatabases_properties_typeProperties_userName": {
 			"value": "dinesh-db"
 		},
+		"RestService_properties_typeProperties_url": {
+			"value": "https://management.azure.com"
+		},
+		"RestService_properties_typeProperties_aadResourceId": {
+			"value": "https://management.azure.com"
+		},
 		"tr_event trigger_properties_pl_dynamic_copy_parameters_schemeName": {
 			"value": "dbo"
 		},
