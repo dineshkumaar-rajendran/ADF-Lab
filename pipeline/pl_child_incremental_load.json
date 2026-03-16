@@ -185,9 +185,6 @@
 			},
 			"SchemaName": {
 				"type": "string"
-			},
-			"OldWatermark": {
-				"type": "string"
 			}
 		},
 		"annotations": []
