@@ -74,7 +74,7 @@
 										"type": "Expression"
 									},
 									"OldWatermark": {
-										"value": "@item().OldWatermark",
+										"value": "@item().LastLoadedDate",
 										"type": "Expression"
 									}
 								}
