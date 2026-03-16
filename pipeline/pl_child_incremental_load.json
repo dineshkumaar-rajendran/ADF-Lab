@@ -177,6 +177,149 @@
 					"referenceName": "AzureSqlDatabases",
 					"type": "LinkedServiceReference"
 				}
+			},
+			{
+				"name": "sp_log_failure",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "lkp_get_new_watermark",
+						"dependencyConditions": [
+							"Failed"
+						]
+					},
+					{
+						"activity": "lkp_get_old_watermark",
+						"dependencyConditions": [
+							"Failed"
+						]
+					},
+					{
+						"activity": "copy_incremental_data",
+						"dependencyConditions": [
+							"Failed"
+						]
+					},
+					{
+						"activity": "sp_update_watermark",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[usp_write_pipeline_log]",
+					"storedProcedureParameters": {
+						"EndTime": {
+							"value": "@utcNow()",
+							"type": "DateTime"
+						},
+						"ErrorMessage": {
+							"value": "@{coalesce(activity('lkp_get_new_watermark').error?.message, activity('lkp_get_old_watermark').error?.message, activity('copy_incremental_data').error?.message, activity('sp_update_watermark').error?.message, 'Unknown error')}",
+							"type": "String"
+						},
+						"PipelineName": {
+							"value": "@pipeline().Pipeline",
+							"type": "String"
+						},
+						"RowsCopied": {
+							"value": "0",
+							"type": "Int32"
+						},
+						"StartTime": {
+							"value": "@pipeline().TriggerTime",
+							"type": "DateTime"
+						},
+						"Status": {
+							"value": "FAILED",
+							"type": "String"
+						},
+						"TableName": {
+							"value": "@pipeline().parameters.TableName",
+							"type": "String"
+						},
+						"TriggeredBy": {
+							"value": "@pipeline().TriggerType",
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureSqlDatabase",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "sp_log_sucesss",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp_update_watermark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[usp_write_pipeline_log]",
+					"storedProcedureParameters": {
+						"EndTime": {
+							"value": "@utcNow()",
+							"type": "DateTime"
+						},
+						"ErrorMessage": {
+							"value": {
+								"value": "NA",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"PipelineName": {
+							"value": "@pipeline().Pipeline",
+							"type": "String"
+						},
+						"RowsCopied": {
+							"value": "@activity('copy_incremental_data').output.rowsCopied",
+							"type": "Int32"
+						},
+						"StartTime": {
+							"value": "@pipeline().TriggerTime",
+							"type": "DateTime"
+						},
+						"Status": {
+							"value": "SUCCESS",
+							"type": "String"
+						},
+						"TableName": {
+							"value": "@pipeline().parameters.TableName",
+							"type": "String"
+						},
+						"TriggeredBy": {
+							"value": "@pipeline().TriggerType",
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureSqlDatabase",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
