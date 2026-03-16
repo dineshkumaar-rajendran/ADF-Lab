@@ -51,7 +51,7 @@
 					"isSequential": true,
 					"activities": [
 						{
-							"name": "Execute Pipeline1",
+							"name": "ep_run_child_incremental",
 							"type": "ExecutePipeline",
 							"dependsOn": [],
 							"policy": {
