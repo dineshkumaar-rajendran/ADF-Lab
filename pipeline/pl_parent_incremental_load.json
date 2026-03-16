@@ -72,10 +72,6 @@
 									"SchemaName": {
 										"value": "@item().SchemaName",
 										"type": "Expression"
-									},
-									"OldWatermark": {
-										"value": "@item().LastLoadedDate",
-										"type": "Expression"
 									}
 								}
 							}
