@@ -991,7 +991,7 @@
 						"dependsOn": [],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
+							"retry": 3,
 							"retryIntervalInSeconds": 30,
 							"secureOutput": false,
 							"secureInput": false
@@ -1020,7 +1020,7 @@
 						"dependsOn": [],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
+							"retry": 3,
 							"retryIntervalInSeconds": 30,
 							"secureOutput": false,
 							"secureInput": false
@@ -1062,8 +1062,8 @@
 						],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
+							"retry": 3,
+							"retryIntervalInSeconds": 120,
 							"secureOutput": false,
 							"secureInput": false
 						},
@@ -1134,7 +1134,7 @@
 						],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
+							"retry": 2,
 							"retryIntervalInSeconds": 30,
 							"secureOutput": false,
 							"secureInput": false
@@ -1195,7 +1195,7 @@
 						],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
+							"retry": 1,
 							"retryIntervalInSeconds": 30,
 							"secureOutput": false,
 							"secureInput": false
@@ -1205,15 +1205,24 @@
 							"storedProcedureName": "[[dbo].[usp_write_pipeline_log]",
 							"storedProcedureParameters": {
 								"EndTime": {
-									"value": "@utcNow()",
+									"value": {
+										"value": "@utcNow()",
+										"type": "Expression"
+									},
 									"type": "DateTime"
 								},
 								"ErrorMessage": {
-									"value": "@{coalesce(activity('lkp_get_new_watermark').error?.message, activity('lkp_get_old_watermark').error?.message, activity('copy_incremental_data').error?.message, activity('sp_update_watermark').error?.message, 'Unknown error')}",
+									"value": {
+										"value": "@{coalesce(activity('lkp_get_new_watermark').error?.message, activity('lkp_get_old_watermark').error?.message, activity('copy_incremental_data').error?.message, activity('sp_update_watermark').error?.message, 'Unknown error')}",
+										"type": "Expression"
+									},
 									"type": "String"
 								},
 								"PipelineName": {
-									"value": "@pipeline().Pipeline",
+									"value": {
+										"value": "@pipeline().Pipeline",
+										"type": "Expression"
+									},
 									"type": "String"
 								},
 								"RowsCopied": {
@@ -1221,7 +1230,10 @@
 									"type": "Int32"
 								},
 								"StartTime": {
-									"value": "@pipeline().TriggerTime",
+									"value": {
+										"value": "@pipeline().TriggerTime",
+										"type": "Expression"
+									},
 									"type": "DateTime"
 								},
 								"Status": {
@@ -1229,11 +1241,17 @@
 									"type": "String"
 								},
 								"TableName": {
-									"value": "@pipeline().parameters.TableName",
+									"value": {
+										"value": "@pipeline().parameters.TableName",
+										"type": "Expression"
+									},
 									"type": "String"
 								},
 								"TriggeredBy": {
-									"value": "@pipeline().TriggerType",
+									"value": {
+										"value": "@pipeline().TriggerType",
+										"type": "Expression"
+									},
 									"type": "String"
 								}
 							}
@@ -1256,7 +1274,7 @@
 						],
 						"policy": {
 							"timeout": "0.12:00:00",
-							"retry": 0,
+							"retry": 1,
 							"retryIntervalInSeconds": 30,
 							"secureOutput": false,
 							"secureInput": false
@@ -1266,7 +1284,10 @@
 							"storedProcedureName": "[[dbo].[usp_write_pipeline_log]",
 							"storedProcedureParameters": {
 								"EndTime": {
-									"value": "@utcNow()",
+									"value": {
+										"value": "@utcNow()",
+										"type": "Expression"
+									},
 									"type": "DateTime"
 								},
 								"ErrorMessage": {
@@ -1277,15 +1298,24 @@
 									"type": "String"
 								},
 								"PipelineName": {
-									"value": "@pipeline().Pipeline",
+									"value": {
+										"value": "@pipeline().Pipeline",
+										"type": "Expression"
+									},
 									"type": "String"
 								},
 								"RowsCopied": {
-									"value": "@activity('copy_incremental_data').output.rowsCopied",
+									"value": {
+										"value": "@activity('copy_incremental_data').output.rowsCopied",
+										"type": "Expression"
+									},
 									"type": "Int32"
 								},
 								"StartTime": {
-									"value": "@pipeline().TriggerTime",
+									"value": {
+										"value": "@pipeline().TriggerTime",
+										"type": "Expression"
+									},
 									"type": "DateTime"
 								},
 								"Status": {
@@ -1293,11 +1323,17 @@
 									"type": "String"
 								},
 								"TableName": {
-									"value": "@pipeline().parameters.TableName",
+									"value": {
+										"value": "@pipeline().parameters.TableName",
+										"type": "Expression"
+									},
 									"type": "String"
 								},
 								"TriggeredBy": {
-									"value": "@pipeline().TriggerType",
+									"value": {
+										"value": "@pipeline().TriggerType",
+										"type": "Expression"
+									},
 									"type": "String"
 								}
 							}
